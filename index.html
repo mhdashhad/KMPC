@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="KMPC: Kerala Minecraft PvP Community. Find teammates, share packs and join PvP matches.">
+<title>KMPC | Kerala Minecraft PvP Community</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#39ff14;--bg:#07100a;--panel:#0f1c13;--line:#27432d;--text:#f2fff3;--muted:#a9bcac;--px:'Pixelify Sans',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Figtree,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit}.wrap{width:min(1040px,92%);margin:auto}
+h1,h2,h3,.brand{font-family:var(--px);line-height:1.15}
+h2{font-size:clamp(2rem,6vw,2.8rem);margin-bottom:8px}h3{font-size:1.35rem}p{color:var(--muted)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-size:1.7rem;color:var(--g);text-decoration:none}
+.links{display:flex;gap:24px}.links a{text-decoration:none;color:var(--muted)}.links a:hover,.links a.on{color:var(--g)}
+#menu{display:none}
+.btn{display:inline-block;font:700 1rem Figtree,Arial,sans-serif;padding:12px 20px;border:0;cursor:pointer;text-decoration:none;background:var(--g);color:#052005;box-shadow:inset -3px -4px 0 #0006,inset 3px 3px 0 #fff6}
+.btn.alt{background:#2a3a2e;color:var(--text)}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:translateY(2px)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.hero{padding:80px 0;text-align:center;background:linear-gradient(#10261600,#10261699)}
+h1{font-size:clamp(5rem,22vw,11rem);color:var(--g);text-shadow:6px 6px 0 #14551a}
+.hero p{max-width:540px;margin:12px auto 24px}.hero .row{justify-content:center}
+.hotbar{display:flex;justify-content:center;gap:4px;margin:48px auto 14px}
+.slot{width:min(64px,17vw);aspect-ratio:1;font-size:1.7rem;background:#1c2b20;border:3px solid #52685a;cursor:pointer}
+.slot[aria-pressed=true]{border-color:#fff;background:#2d4a34}
+#info{min-height:3.4em;max-width:460px;margin:auto}
+section.s{padding:64px 0}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 36px;margin-top:22px}
+.list div{border-top:3px solid var(--line);padding:18px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px;align-items:start}
+label{display:block;font-weight:700;margin-bottom:14px}
+input,select{display:block;width:100%;margin-top:6px;padding:11px;font:inherit;background:var(--panel);color:var(--text);border:2px solid var(--line)}
+.card{background:var(--panel);border:4px solid var(--g);padding:22px}
+.card pre{white-space:pre-wrap;overflow-wrap:anywhere;font:1.1rem/1.8 var(--px);margin:12px 0 18px}\n.card-actions{display:flex;gap:10px;flex-wrap:wrap}\n.saved-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}\n.saved-item{background:var(--panel);border:2px solid var(--line);padding:16px}\n.saved-item h3{color:var(--g);margin-bottom:8px}.saved-item p{margin:3px 0}\n.saved-item button{margin:10px 8px 0 0}.status{margin-top:12px;min-height:1.5em;font-size:.95rem}\n.muted-note{font-size:.9rem;margin-top:10px}
+ol{padding-left:22px;margin-top:16px}li{margin-bottom:8px}
+details{border-bottom:2px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700}details p{margin-top:8px}
+.join{background:#12301a;text-align:center;padding:56px 0}.join .row{justify-content:center;margin-top:20px}
+footer{padding:26px 0;color:var(--muted);font-size:.9rem;text-align:center}
+@media(max-width:700px){
+.two{grid-template-columns:1fr}
+#menu{display:block;padding:8px 14px}
+.links{display:none;width:100%;flex-direction:column;gap:14px;padding:8px 0 18px}
+.links.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="#home">KMPC</a>
+<button class="btn alt" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<div class="links" id="links">
+<a href="#about">About</a><a href="#card">Player card</a><a href="#saved">Saved cards</a><a href="#resources">Resources</a><a href="#faq">Rules &amp; FAQ</a><a href="#join">Join us</a>
+</div>
+</nav></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+<h1>KMPC</h1>
+<h2>Kerala Minecraft PvP Community</h2>
+<p>Meet Minecraft players from Kerala, find teammates and share your gameplay.</p>
+<div class="row">
+<a class="btn" href="https://discord.gg/4UBm2CmHNx" target="_blank" rel="noopener">Join our Discord</a>
+<a class="btn alt" href="https://youtube.com/@allkeralamcpe?si=HhR6DTgpz_mVq4R2" target="_blank" rel="noopener">Watch on YouTube</a>
+</div>
+<div class="hotbar" role="group" aria-label="What KMPC offers">
+<button class="slot" aria-pressed="true" aria-label="PvP" data-t="PvP: discuss fights and find people to play with.">⚔️</button>
+<button class="slot" aria-pressed="false" aria-label="Events" data-t="Events: look out for matches and challenges announced in Discord.">🏆</button>
+<button class="slot" aria-pressed="false" aria-label="Chat" data-t="Chat: ask questions and talk with fellow players.">💬</button>
+<button class="slot" aria-pressed="false" aria-label="Packs" data-t="Packs: find texture packs and add-ons shared by members.">📦</button>
+<button class="slot" aria-pressed="false" aria-label="News" data-t="News: stay updated with community announcements.">📢</button>
+</div>
+<p id="info" aria-live="polite">PvP: discuss fights and find people to play with.</p>
+</div></section>
+
+<section class="s" id="about"><div class="wrap">
+<h2>About KMPC</h2><p>A community made for Kerala's Minecraft PvP players.</p>
+<div class="list">
+<div><h3>Meet players</h3><p>Make friends, share your in-game name and get to know everyone.</p></div>
+<div><h3>Play together</h3><p>Share gameplay, talk Minecraft and take part in community activities.</p></div>
+<div><h3>Stay respectful</h3><p>Be active and help keep the community welcoming.</p></div>
+</div>
+</div></section>
+
+<section class="s" id="card"><div class="wrap">
+<h2>Make your player card</h2><p>Fill it in, copy it and paste it in Discord to find teammates.</p>
+<div class="two">
+<form id="form">
+<label>In-game name<input id="ign" maxlength="24" placeholder="Your IGN" autocomplete="off"></label>
+<label>Favourite mode<select id="mode"><option>BedWars</option><option>SkyWars</option><option>Duels</option><option>Survival PvP</option></select></label>
+<label>Device<select id="dev"><option>Mobile</option><option>PC</option><option>Console</option></select></label>
+</form>
+<div class="card"><h3>KMPC player</h3><pre id="out"></pre><div class="card-actions"><button class="btn alt" id="copy" type="button">Copy card</button><button class="btn" id="save" type="button">Save player card</button></div><p class="status" id="saveStatus" role="status" aria-live="polite"></p><p class="muted-note">Saving stores a copy in this browser and submits it to the KMPC Discord channel.</p></div>
+</div>
+</div></section>
+
+
+<section class="s" id="saved"><div class="wrap">
+<h2>Saved player cards</h2><p>Cards saved on this device appear here. They stay in this browser unless its site data is cleared.</p>
+<div id="savedList" class="saved-list"><p>No saved cards yet.</p></div>
+</div></section>
+
+<section class="s" id="resources"><div class="wrap">
+<h2>Free resources</h2><p>Minecraft Bedrock and MCPE resources shared by members.</p>
+<div class="list">
+<div><h3>PvP &amp; BedWars packs</h3><p>Texture packs for your PvP setup.</p></div>
+<div><h3>UI &amp; add-ons</h3><p>UI packs, add-ons and Bedrock customizations.</p></div>
+<div><h3>Share yours</h3><p>Post your packs in the Discord resource channels.</p></div>
+</div>
+<p>Always check compatibility and download files from sources you trust.</p>
+</div></section>
+
+<section class="s" id="faq"><div class="wrap two">
+<div><h2>Rules</h2><ol>
+<li>Respect every player.</li><li>No hacks or cheat clients.</li><li>No spam or unwanted links.</li><li>Never share passwords or personal details.</li>
+</ol></div>
+<div><h2>FAQ</h2>
+<details><summary>How do I join?</summary><p>Tap any Discord button on this page.</p></details>
+<details><summary>How do I find teammates?</summary><p>Make your player card above and post it in Discord.</p></details>
+<details><summary>Where are events announced?</summary><p>In the KMPC Discord.</p></details>
+</div>
+</div></section>
+
+<section class="join" id="join"><div class="wrap">
+<h2>Ready for your next match?</h2><p>Join KMPC and share your IGN.</p>
+<div class="row"><a class="btn" href="https://discord.gg/4UBm2CmHNx" target="_blank" rel="noopener">Join KMPC on Discord</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> KMPC, Kerala Minecraft PvP Community. Play together, fight together.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+const menu=$('menu'),links=$('links');
+function setMenu(o){links.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)}
+menu.onclick=()=>setMenu(!links.classList.contains('open'));
+links.onclick=()=>setMenu(false);
+const slots=document.querySelectorAll('.slot');
+slots.forEach(s=>s.onclick=()=>{slots.forEach(x=>x.setAttribute('aria-pressed',x===s));$('info').textContent=s.dataset.t});
+
+/*
+  IMPORTANT: After deploying the backend, replace this URL with your backend URL.
+  Example: https://kmpc-card-api.onrender.com
+*/
+const API_BASE = 'https://YOUR-KMPC-BACKEND-URL';
+
+const STORAGE_KEY='kmpc_saved_player_cards_v1';
+function getSavedCards(){
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); }
+  catch { return []; }
+}
+function setSavedCards(cards){ localStorage.setItem(STORAGE_KEY,JSON.stringify(cards)); }
+
+function currentCard(){
+  return {
+    ign:$('ign').value.trim(),
+    mode:$('mode').value,
+    device:$('dev').value
+  };
+}
+function draw(){
+  const c=currentCard();
+  $('out').textContent=`IGN: ${c.ign||'Steve'}\nMode: ${c.mode}\nDevice: ${c.device}`;
+  $('copy').textContent='Copy card';
+}
+$('form').oninput=draw;
+$('form').onsubmit=e=>e.preventDefault();
+draw();
+
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='Copied'}
+  catch{getSelection().selectAllChildren($('out'));$('copy').textContent='Selected, now copy it'}
+};
+
+function renderSavedCards(){
+  const list=$('savedList');
+  const cards=getSavedCards();
+  list.replaceChildren();
+  if(!cards.length){const p=document.createElement('p');p.textContent='No saved cards yet.';list.append(p);return;}
+  cards.slice().reverse().forEach(card=>{
+    const item=document.createElement('article');item.className='saved-item';
+    const title=document.createElement('h3');title.textContent=card.ign;
+    const mode=document.createElement('p');mode.textContent='Mode: '+card.mode;
+    const device=document.createElement('p');device.textContent='Device: '+card.device;
+    const copy=document.createElement('button');copy.className='btn alt';copy.type='button';copy.textContent='Copy';
+    copy.onclick=async()=>{const text=`IGN: ${card.ign}\nMode: ${card.mode}\nDevice: ${card.device}`;try{await navigator.clipboard.writeText(text);copy.textContent='Copied'}catch{copy.textContent='Copy unavailable'}};
+    const del=document.createElement('button');del.className='btn';del.type='button';del.textContent='Delete';
+    del.onclick=()=>{setSavedCards(getSavedCards().filter(x=>x.id!==card.id));renderSavedCards()};
+    item.append(title,mode,device,copy,del);list.append(item);
+  });
+}
+renderSavedCards();
+
+$('save').onclick=async()=>{
+  const card=currentCard();
+  const status=$('saveStatus');
+  if(!card.ign){status.textContent='Enter your Minecraft in-game name first.';$('ign').focus();return;}
+  if(!/^[A-Za-z0-9_ .-]{2,24}$/.test(card.ign)){status.textContent='Use 2–24 letters, numbers, spaces, underscores, dots or hyphens for your IGN.';$('ign').focus();return;}
+  const saved={...card,id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),savedAt:new Date().toISOString()};
+  const cards=getSavedCards();
+  cards.push(saved);
+  setSavedCards(cards);
+  renderSavedCards();
+  status.textContent='Saved in this browser. Sending to KMPC Discord…';
+  $('save').disabled=true;
+  try{
+    if(API_BASE.includes('YOUR-KMPC-BACKEND-URL')) throw new Error('Backend URL is not configured yet.');
+    const response=await fetch(API_BASE.replace(/\/$/,'')+'/api/player-cards',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(card)
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(data.error||'Discord submission failed.');
+    status.textContent='Player card saved here and sent to the KMPC Discord channel.';
+  }catch(err){
+    status.textContent='Saved on this device, but Discord send failed: '+err.message;
+  }finally{$('save').disabled=false;}
+};
+
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55%'});
+document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
